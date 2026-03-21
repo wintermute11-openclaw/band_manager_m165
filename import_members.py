@@ -26,6 +26,11 @@ def import_members_from_csv(filepath):
             if not member["firstName"] or not member["lastName"]:
                 print(f"Skipping invalid row: {row}")
                 continue
+            # Fehlerbehandlung bei Insert
+            try:
+                members_coll.insert_one(member)
+            except Exception as e:
+                print(f"DB Error inserting row {row}: {e}")
             members_coll.insert_one(member)
             count += 1
         print(f"Imported {count} members.")

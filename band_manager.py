@@ -175,6 +175,21 @@ def create_tab(notebook, name, coll, config):
     import_btn = ttk.Button(tab, text="Import Members CSV", command=import_csv)
     import_btn.pack(pady=5)
 
+    # Validation enhancement example for adding member
+    old_validate = config.get('validate')
+    def new_validate(data):
+        if old_validate and not old_validate(data):
+            return False
+        if 'firstName' in data and not data['firstName'].isalpha():
+            messagebox.showerror("Validation Error", "First Name must contain only letters")
+            return False
+        if 'lastName' in data and not data['lastName'].isalpha():
+            messagebox.showerror("Validation Error", "Last Name must contain only letters")
+            return False
+        return True
+    config['validate'] = new_validate
+
+
 
     filter_frame = ttk.Frame(tab)
     filter_frame.pack(pady=10)
