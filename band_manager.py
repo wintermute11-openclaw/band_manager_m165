@@ -156,6 +156,26 @@ def create_tab(notebook, name, coll, config):
     tab = ttk.Frame(notebook)
     notebook.add(tab, text=name)
 
+    # Import Button
+    def import_csv():
+        from tkinter import filedialog
+        filepath = filedialog.askopenfilename(filetypes=[("CSV files", "*.csv")])
+        if not filepath:
+            return
+        try:
+            import import_members
+            import_members.import_members_from_csv(filepath)
+            messagebox.showinfo("Import Success", "Members imported successfully.")
+            # Reload treeview if members tab
+            if name == "Members":
+                load_tree(tree, coll, config['columns'], config['display'])
+        except Exception as e:
+            messagebox.showerror("Import Error", str(e))
+    
+    import_btn = ttk.Button(tab, text="Import Members CSV", command=import_csv)
+    import_btn.pack(pady=5)
+
+
     filter_frame = ttk.Frame(tab)
     filter_frame.pack(pady=10)
     ttk.Label(filter_frame, text=f"Filter {name}:").pack(side='left')
