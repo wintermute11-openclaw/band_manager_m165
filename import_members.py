@@ -8,7 +8,7 @@ members_coll = db["members"]
 
 # CSV Importfunktion
 def import_members_from_csv(filepath):
-    with open(filepath, newline='') as csvfile:
+    with open(filepath, newline='', encoding='utf-8') as csvfile:
         reader = csv.DictReader(csvfile)
         count = 0
         for row in reader:
@@ -29,10 +29,9 @@ def import_members_from_csv(filepath):
             # Fehlerbehandlung bei Insert
             try:
                 members_coll.insert_one(member)
+                count += 1
             except Exception as e:
                 print(f"DB Error inserting row {row}: {e}")
-            members_coll.insert_one(member)
-            count += 1
         print(f"Imported {count} members.")
 
 if __name__ == "__main__":
